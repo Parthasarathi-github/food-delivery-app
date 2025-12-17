@@ -6,9 +6,13 @@ import com.fooddelivery.user.entity.User;
 
 public interface RefreshTokenService {
 
-    public String createRefreshToken(User user);
+     String createRefreshToken(User user, String deviceId, String deviceName);
 
-    public LoginResponse refreshToken(RefreshTokenRequest refreshTokenRequest);
+     LoginResponse refreshToken(RefreshTokenRequest refreshTokenRequest);
 
-    public void logoutUser (Long id);
+     void logoutUser (Long id);
+
+     void logoutDevice(User user, String token);
+
+     void logoutAll (User user);
 }
