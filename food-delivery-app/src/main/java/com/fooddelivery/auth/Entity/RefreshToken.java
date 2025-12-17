@@ -17,14 +17,20 @@ public class RefreshToken {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String token;
+    @Column(nullable = false, unique = true,name = "hash_token")
+    private String hashToken;
 
     @Column(nullable = false)
     private Instant expirationTime;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name ="user_id")
     private User user;
+
+    private String deviceId;
+
+    private String deviceName;
+
+    private boolean revoked;
 
 }

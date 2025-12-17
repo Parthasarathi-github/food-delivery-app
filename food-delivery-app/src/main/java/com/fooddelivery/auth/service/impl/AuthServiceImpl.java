@@ -51,7 +51,7 @@ public class AuthServiceImpl implements AuthService {
                 .collect(Collectors.toList());
 
         String accessToken = jwtUtil.generateToken(user.getId(),user.getEmail(),roles);
-        String refreshToken = refreshTokenService.createRefreshToken(user);
+        String refreshToken = refreshTokenService.createRefreshToken(user,loginRequest.getDeviceId(),loginRequest.getDeviceName());
 
         return new LoginResponse(accessToken,refreshToken);
 
